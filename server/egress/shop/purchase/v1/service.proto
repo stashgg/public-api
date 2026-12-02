@@ -40,11 +40,22 @@ service PurchaseService {
     };
     option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
       summary: "Confirm payment completion"
-      description: "Step 2A: Confirms and completes a pending purchase that was previously registered."
+      description: "Step 2A: Confirms and completes a pending purchase that was previously registered. IMPORTANT: Expects HTTP error status (3xx, 4xx, 5xx) codes for failed purchases. A declined purchase should also carry a decline in the response body. Where the checkout supports it, Stash uses the decline's status to pick the message shown to the player; otherwise the player sees a generic failure."
       extensions: {
         key: "x-mint"
         value: {
           struct_value: {
+            fields: {
+              key: "metadata"
+              value: {
+                struct_value: {
+                  fields: {
+                    key: "description"
+                    value: {string_value: "Step 2A: Confirms and completes a pending purchase that was previously registered."}
+                  }
+                }
+              }
+            }
             fields: {
               key: "content"
               value: {string_value: "IMPORTANT: Expects HTTP error status (3xx, 4xx, 5xx) codes for failed purchases. A declined purchase should also carry a decline in the response body. Where the checkout supports it, Stash uses the decline's status to pick the message shown to the player; otherwise the player sees a generic failure."}
