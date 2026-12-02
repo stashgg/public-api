@@ -40,7 +40,12 @@ service PurchaseService {
     };
     option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
       summary: "Confirm payment completion"
+      // SYNC_START(api-doc-ConfirmPayment) -- full text for OpenAPI clients; the docs page shows the same text split into the x-mint subheader and body below.
+      // server/egress/shop/purchase/v1/service.proto#PurchaseService.ConfirmPayment x-mint
       description: "Step 2A: Confirms and completes a pending purchase that was previously registered. IMPORTANT: Expects HTTP error status (3xx, 4xx, 5xx) codes for failed purchases. A declined purchase should also carry a decline in the response body. Where the checkout supports it, Stash uses the decline's status to pick the message shown to the player; otherwise the player sees a generic failure."
+      // SYNC_END(api-doc-ConfirmPayment)
+      // SYNC_START(api-doc-ConfirmPayment) -- docs.stash.gg copy of the description above: x-mint.metadata.description is its first sentence, x-mint.content the rest.
+      // server/egress/shop/purchase/v1/service.proto#PurchaseService.ConfirmPayment description
       extensions: {
         key: "x-mint"
         value: {
@@ -63,6 +68,7 @@ service PurchaseService {
           }
         }
       }
+      // SYNC_END(api-doc-ConfirmPayment)
       responses: {
         key: "400"
         value: {
