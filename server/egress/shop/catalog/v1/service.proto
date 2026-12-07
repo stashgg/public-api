@@ -500,7 +500,7 @@ message GetCatalogResponse {
             uuid: true
             ignore_empty: true
           },
-          (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Optional unique identifier (UUID v4 if provided, otherwise generated). Note that product_id is not used b/c only the bundle is purchasable."}
+          (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Optional identifier (UUID v4 if provided, otherwise generated), unique to this content item unless it is the fixed value code guid below. Note that product_id is not used b/c only the bundle is purchasable. A content item that a value code counts, of type `CONTENT_ITEM_TYPE_UNSPECIFIED` or `CONTENT_ITEM_TYPE_FREE_ITEM` (a `CONTENT_ITEM_TYPE_WEB_STORE_BONUS` row never counts), must carry one fixed `guid`, the same on every offer and on every catalog response, equal to the shop's in-game currency bonus identifier, which must then be a UUID. When no content item carries it, for example when the guid is generated, nothing matches and the extra is 0. Its quantity is assumed multiplied by the units bought and summed across cart lines, as for a bonus row."}
         ];
         optional ContentItemType type = 2 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Optional type of content item"}];
         LocalizableText name = 3 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Item name"}];
@@ -1158,7 +1158,7 @@ message GetCatalogResponse {
               uuid: true
               ignore_empty: true
             },
-            (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Optional unique identifier (UUID v4 if provided, otherwise generated). Note that product_id is not used because only the purchase pack item is purchasable, not its contents."}
+            (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Optional identifier (UUID v4 if provided, otherwise generated), unique to this content item unless it is the fixed value code guid below. Note that product_id is not used because only the purchase pack item is purchasable, not its contents. A content item that a value code counts, of type `CONTENT_ITEM_TYPE_UNSPECIFIED` or `CONTENT_ITEM_TYPE_FREE_ITEM` (a `CONTENT_ITEM_TYPE_WEB_STORE_BONUS` row never counts), must carry one fixed `guid`, the same on every offer and on every catalog response, equal to the shop's in-game currency bonus identifier, which must then be a UUID. When no content item carries it, for example when the guid is generated, nothing matches and the extra is 0. Its quantity is assumed multiplied by the units bought and summed across cart lines, as for a bonus row."}
           ];
           optional ContentItemType type = 2 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Optional type of content item"}];
           LocalizableText name = 3 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Item name"}];
