@@ -484,6 +484,7 @@ message GetCatalogResponse {
         optional Button buy_button = 5 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Optional buy button for the item. Its layout_key names the slot of the offer's template that the button sits in"}];
         optional CatalogBorderType border_type = 6 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Optional border decoration type for this offer card"}];
         optional Button info_button = 7 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Optional info button for this offer as a whole, shown on the offer's card when present. Its information_type says what it explains, for example INFORMATION_TYPE_DROP_RATES for the drop rates (the odds disclosure) of an offer whose rewards are drawn at random. Leave it unset when there is nothing to explain, for example on coins only. A reward's own info button is contents[].info_button"}];
+        optional Background foreground = 8 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Optional art for the inner face of this offer's card, layered over its background in layouts that support foreground art. Use the same shape as background. Set image_url for the picture, background_style for CSS styling, or both. Omit foreground when the offer supplies no face layer"}];
       }
       optional PurchasableAttributes attributes = 8 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Optional visual and behavioral attributes"}];
 
