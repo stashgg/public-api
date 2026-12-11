@@ -929,6 +929,7 @@ message GetCatalogResponse {
           },
           (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Optional rarity of this reward as a level from 1, the lowest, to 10, for a shop to show with the reward, for example as that many stars or crowns. A shop shows it in the bubble of this reward's own info button whose information_type is INFORMATION_TYPE_RARITY, so send it together with that info button; without one it is not shown. Send a whole number from 1 to 10; any other value is ignored. Display only: it never changes what is granted. Optional, so omitting it leaves an existing response valid."}
         ];
+        optional bool hide_quantity = 11 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Optional display hint for this reward. When true, a supporting shop shows the reward without its quantity, for example when its picture already shows what it is. A shop without support may continue to show the quantity. quantity is still required and remains the amount granted; this hint never changes what is granted. Absent or false shows the quantity as usual, so omitting it leaves an existing response valid. Send a JSON boolean; any other value is ignored and the quantity is shown."}];
       }
 
       message FreeItemAttributes {
