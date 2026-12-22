@@ -561,7 +561,13 @@ message GetCatalogResponse {
           },
           (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Optional rarity of this reward as a level from 1, the lowest, to 10, for a shop to show with the reward, for example as that many stars or crowns. A shop shows it in the bubble of this reward's own info button whose information_type is INFORMATION_TYPE_RARITY, so send it together with that info button; without one it is not shown. Send a whole number from 1 to 10; any other value is ignored. Display only: it never changes what is granted or charged. Optional, so omitting it leaves an existing response valid."}
         ];
-        optional string base_quantity = 21 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "The quantity after any sale and before the webshop extra, in integer digits. It cannot exceed quantity. Display only. Never grant it separately."}];
+        optional string base_quantity = 21 [
+          (validate.rules).string = {
+            min_len: 1
+            pattern: "^[0-9]+$"
+          },
+          (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "The quantity after any sale and before the webshop extra, in integer digits, never negative. It cannot exceed quantity. Display only. Never grant it separately."}
+        ];
         optional uint32 webshop_extra_percent = 22 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Whole percentage of webshop extra already included in quantity. For example, send 10 for +10%. Omit or send 0 for no ribbon. Display only. Never apply it again."}];
       }
       repeated ContentItem contents = 9 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Contents of the item if it's a bundle"}];
@@ -607,7 +613,13 @@ message GetCatalogResponse {
           },
           (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Optional key naming the reward slot of the offer's template that this bonus fills, compared exactly and case-sensitively against the slot keys agreed for your shop's offer templates. At most 128 characters; an empty or longer key is treated as absent. Display only: it never changes what is granted or the amount sent on the ConfirmPayment request. Optional, and ignored when absent or when the template names no reward slots, so omitting it leaves an existing response valid"}
         ];
-        optional string base_amount = 6 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "The amount after any sale and before the webshop extra, in integer digits. It cannot exceed amount. Display only. Never grant it separately."}];
+        optional string base_amount = 6 [
+          (validate.rules).string = {
+            min_len: 1
+            pattern: "^[0-9]+$"
+          },
+          (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "The amount after any sale and before the webshop extra, in integer digits, never negative. It cannot exceed amount. Display only. Never grant it separately."}
+        ];
         optional uint32 webshop_extra_percent = 7 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Whole percentage of webshop extra already included in amount. For example, send 10 for +10%. Omit or send 0 for no ribbon. Display only. Never apply it again."}];
       }
       // Applies to all bonus items on this offer.
@@ -1235,7 +1247,13 @@ message GetCatalogResponse {
             },
             (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Optional rarity of this reward as a level from 1, the lowest, to 10, for a shop to show with the reward, for example as that many stars or crowns. A shop shows it in the bubble of this reward's own info button whose information_type is INFORMATION_TYPE_RARITY, so send it together with that info button; without one it is not shown. Send a whole number from 1 to 10; any other value is ignored. Display only: it never changes what is granted or charged. Optional, so omitting it leaves an existing response valid."}
           ];
-          optional string base_quantity = 21 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "The quantity after any sale and before the webshop extra, in integer digits. It cannot exceed quantity. Display only. Never grant it separately."}];
+          optional string base_quantity = 21 [
+            (validate.rules).string = {
+              min_len: 1
+              pattern: "^[0-9]+$"
+            },
+            (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "The quantity after any sale and before the webshop extra, in integer digits, never negative. It cannot exceed quantity. Display only. Never grant it separately."}
+          ];
           optional uint32 webshop_extra_percent = 22 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Whole percentage of webshop extra already included in quantity. For example, send 10 for +10%. Omit or send 0 for no ribbon. Display only. Never apply it again."}];
         }
         repeated PurchasePackContentItem contents = 10 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "In-game items this item grants. On the item that buys the whole offer, the combined rewards of every price point. Optional on every type, as on a standalone item: an item with no contents is described by its name and image alone"}];
@@ -1281,7 +1299,13 @@ message GetCatalogResponse {
             },
             (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Optional key naming the reward slot of the offer's template that this bonus fills, compared exactly and case-sensitively against the slot keys agreed for your shop's offer templates. At most 128 characters; an empty or longer key is treated as absent. Display only: it never changes what is granted or the amount sent on the ConfirmPayment request. Optional, and ignored when absent or when the template names no reward slots, so omitting it leaves an existing response valid"}
           ];
-          optional string base_amount = 6 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "The amount after any sale and before the webshop extra, in integer digits. It cannot exceed amount. Display only. Never grant it separately."}];
+          optional string base_amount = 6 [
+            (validate.rules).string = {
+              min_len: 1
+              pattern: "^[0-9]+$"
+            },
+            (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "The amount after any sale and before the webshop extra, in integer digits, never negative. It cannot exceed amount. Display only. Never grant it separately."}
+          ];
           optional uint32 webshop_extra_percent = 7 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Whole percentage of webshop extra already included in amount. For example, send 10 for +10%. Omit or send 0 for no ribbon. Display only. Never apply it again."}];
         }
         repeated PurchasePackBonusItem bonus_items = 11 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Optional bonuses granted in addition to this item's contents when it is purchased, each an explicit type, id and amount. This is the typed, first-class representation of the item's bonus and takes precedence over contents[].bonus_quantity, which is an anonymous display projection carrying neither an id nor a type: when both are present, bonus_items decides what is granted and bonus_quantity is display only. On purchase, the amounts sent on the ConfirmPayment request's bonus_items are authoritative for the bonus ids they name and are the amounts to grant, so do not also grant the item's own bonus for an id already listed there or the player is credited twice. A value code adds to them: grant the rewards in the request's value_code block on top."}];
