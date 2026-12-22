@@ -566,7 +566,7 @@ message GetCatalogResponse {
             min_len: 1
             pattern: "^[0-9]+$"
           },
-          (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "The quantity after any sale and before the webshop extra, in integer digits, never negative. It cannot exceed quantity. Display only. Never grant it separately."}
+          (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "The quantity after any sale and before the webshop extra, in integer digits, never negative. It cannot exceed quantity. Send it on every paid coin reward that includes a webshop extra. The shop shows quantity, with the extra as a ribbon from webshop_extra_percent, not this value. Stash checks it against quantity and may later use it to check the extra or show it as a separate checkout line. Display only. Never grant it separately."}
         ];
         optional uint32 webshop_extra_percent = 22 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Whole percentage of webshop extra already included in quantity. For example, send 10 for +10%. Omit or send 0 for no ribbon. Display only. Never apply it again."}];
       }
@@ -618,7 +618,7 @@ message GetCatalogResponse {
             min_len: 1
             pattern: "^[0-9]+$"
           },
-          (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "The amount after any sale and before the webshop extra, in integer digits, never negative. It cannot exceed amount. Display only. Never grant it separately."}
+          (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "The amount after any sale and before the webshop extra, in integer digits, never negative. It cannot exceed amount. Send it on every paid coin reward that includes a webshop extra. The shop shows amount, with the extra as a ribbon from webshop_extra_percent, not this value. Stash checks it against amount and may later use it to check the extra or show it as a separate checkout line. Display only. Never grant it separately."}
         ];
         optional uint32 webshop_extra_percent = 7 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Whole percentage of webshop extra already included in amount. For example, send 10 for +10%. Omit or send 0 for no ribbon. Display only. Never apply it again."}];
       }
@@ -1252,7 +1252,7 @@ message GetCatalogResponse {
               min_len: 1
               pattern: "^[0-9]+$"
             },
-            (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "The quantity after any sale and before the webshop extra, in integer digits, never negative. It cannot exceed quantity. Display only. Never grant it separately."}
+            (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "The quantity after any sale and before the webshop extra, in integer digits, never negative. It cannot exceed quantity. Send it on every paid coin reward that includes a webshop extra. The shop shows quantity, with the extra as a ribbon from webshop_extra_percent, not this value. Stash checks it against quantity and may later use it to check the extra or show it as a separate checkout line. Display only. Never grant it separately."}
           ];
           optional uint32 webshop_extra_percent = 22 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Whole percentage of webshop extra already included in quantity. For example, send 10 for +10%. Omit or send 0 for no ribbon. Display only. Never apply it again."}];
         }
@@ -1304,7 +1304,7 @@ message GetCatalogResponse {
               min_len: 1
               pattern: "^[0-9]+$"
             },
-            (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "The amount after any sale and before the webshop extra, in integer digits, never negative. It cannot exceed amount. Display only. Never grant it separately."}
+            (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "The amount after any sale and before the webshop extra, in integer digits, never negative. It cannot exceed amount. Send it on every paid coin reward that includes a webshop extra. The shop shows amount, with the extra as a ribbon from webshop_extra_percent, not this value. Stash checks it against amount and may later use it to check the extra or show it as a separate checkout line. Display only. Never grant it separately."}
           ];
           optional uint32 webshop_extra_percent = 7 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Whole percentage of webshop extra already included in amount. For example, send 10 for +10%. Omit or send 0 for no ribbon. Display only. Never apply it again."}];
         }
