@@ -520,7 +520,7 @@ message BonusDefinition {
       max_len: 1024
       ignore_empty: true
     },
-    (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Icon image URL, up to 1024 characters. Partner-hosted https URL; the hostname must be on the shop's image allowlist."}
+    (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Icon image URL, up to 1024 characters. Partner-hosted https URL. The write does not check the host. The web shop may not show images from hosts that Stash has not enabled; ask Stash to add a new host."}
   ];
 }
 
@@ -562,7 +562,7 @@ message RewardProduct {
       uri: true
       max_len: 1024
     },
-    (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Reward image URL, up to 1024 characters. Partner-hosted https URL; the hostname must be on the shop's image allowlist."}
+    (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Reward image URL, up to 1024 characters. Partner-hosted https URL. The write does not check the host. The web shop may not show images from hosts that Stash has not enabled; ask Stash to add a new host."}
   ];
   optional string background_image_url = 5 [
     (validate.rules).string = {
@@ -722,7 +722,7 @@ message TierConfig {
       max_len: 1024
       ignore_empty: true
     },
-    (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Tier icon URL, up to 1024 characters. Partner-hosted https URL; the hostname must be on the shop's image allowlist."}
+    (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Tier icon URL, up to 1024 characters. Partner-hosted https URL. The write does not check the host. The web shop may not show images from hosts that Stash has not enabled; ask Stash to add a new host."}
   ];
   optional string background_image_url = 5 [
     (validate.rules).string = {
@@ -837,7 +837,7 @@ message MilestoneConfig {
       max_len: 1024
       ignore_empty: true
     },
-    (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Reward image URL, up to 1024 characters. Partner-hosted https URL; the hostname must be on the shop's image allowlist."}
+    (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Reward image URL, up to 1024 characters. Partner-hosted https URL. The write does not check the host. The web shop may not show images from hosts that Stash has not enabled; ask Stash to add a new host."}
   ];
   optional string background_image_url = 7 [
     (validate.rules).string = {
