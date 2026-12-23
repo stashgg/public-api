@@ -520,7 +520,7 @@ message GetCatalogResponse {
             min_len: 1
             pattern: "^[0-9]+$"
           },
-          (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "In-game item quantity as string for big integer support (no decimals allowed)"}
+          (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Final in-game quantity in integer digits, including any sale and webshop extra."}
         ];
         optional uint32 bonus_quantity = 15 [
           (validate.rules).uint32 = {
@@ -561,6 +561,14 @@ message GetCatalogResponse {
           },
           (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Optional rarity of this reward as a level from 1, the lowest, to 10, for a shop to show with the reward, for example as that many stars or crowns. A shop shows it in the bubble of this reward's own info button whose information_type is INFORMATION_TYPE_RARITY, so send it together with that info button; without one it is not shown. Send a whole number from 1 to 10; any other value is ignored. Display only: it never changes what is granted or charged. Optional, so omitting it leaves an existing response valid."}
         ];
+        optional string base_quantity = 21 [
+          (validate.rules).string = {
+            min_len: 1
+            pattern: "^[0-9]+$"
+          },
+          (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "The quantity after any sale and before the webshop extra, in integer digits, never negative. It cannot exceed quantity. Send it on every paid coin reward that includes a webshop extra. The shop shows quantity, with the extra as a ribbon from webshop_extra_percent, not this value. Stash checks it against quantity and may later use it to check the extra or show it as a separate checkout line. Display only. Never grant it separately."}
+        ];
+        optional uint32 webshop_extra_percent = 22 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Whole percentage of webshop extra already included in quantity. For example, send 10 for +10%. Omit or send 0 for no ribbon. Display only. Never apply it again."}];
       }
       repeated ContentItem contents = 9 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Contents of the item if it's a bundle"}];
 
@@ -588,14 +596,14 @@ message GetCatalogResponse {
             min_len: 1
             pattern: "^[0-9]+$"
           },
-          (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Amount to grant as string for big integer support (no decimals allowed). An amount that exceeds the width of the ConfirmPayment request's bonus-item quantity cannot be carried on the grant, so keep it within that bound."}
+          (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Final amount to grant in integer digits, including any sale and webshop extra. An amount that exceeds the width of the ConfirmPayment request's bonus-item quantity cannot be carried on the grant, so keep it within that bound."}
         ];
         optional string original_amount = 4 [
           (validate.rules).string = {
             min_len: 1
             pattern: "^[0-9]+$"
           },
-          (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Optional amount shown struck through next to this bonus's amount, as the amount before the offer's bonus, as string for big integer support (no decimals allowed). Display only: it is never granted and never changes what is granted. Leave it unset for no strikethrough."}
+          (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Optional comparison amount in integer digits, shown struck through for display only. For webshop coin offers, set it only during a sale to the pre-sale amount including any webshop extra. A webshop extra alone never sets it."}
         ];
         optional string layout_key = 5 [
           (validate.rules).string = {
@@ -605,6 +613,14 @@ message GetCatalogResponse {
           },
           (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Optional key naming the reward slot of the offer's template that this bonus fills, compared exactly and case-sensitively against the slot keys agreed for your shop's offer templates. At most 128 characters; an empty or longer key is treated as absent. Display only: it never changes what is granted or the amount sent on the ConfirmPayment request. Optional, and ignored when absent or when the template names no reward slots, so omitting it leaves an existing response valid"}
         ];
+        optional string base_amount = 6 [
+          (validate.rules).string = {
+            min_len: 1
+            pattern: "^[0-9]+$"
+          },
+          (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "The amount after any sale and before the webshop extra, in integer digits, never negative. It cannot exceed amount. Send it on every paid coin reward that includes a webshop extra. The shop shows amount, with the extra as a ribbon from webshop_extra_percent, not this value. Stash checks it against amount and may later use it to check the extra or show it as a separate checkout line. Display only. Never grant it separately."}
+        ];
+        optional uint32 webshop_extra_percent = 7 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Whole percentage of webshop extra already included in amount. For example, send 10 for +10%. Omit or send 0 for no ribbon. When entries combine into one row, the row has a ribbon only if every combined entry sends the same percentage. Display only. Never apply it again."}];
       }
       // Applies to all bonus items on this offer.
       optional bool display_bonuses_separately = 20 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Optional display setting for this offer. In a supporting shop, set to true to show each bonus in its own row when multiple entries in bonus_items have the same id and layout_key. Send false to combine their amounts in one row. If omitted, the shop uses its usual layout, which combines them by default. This setting never changes checkout totals or the rewards granted."}];
@@ -1190,7 +1206,7 @@ message GetCatalogResponse {
               min_len: 1
               pattern: "^[0-9]+$"
             },
-            (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "In-game item quantity as string for big integer support (no decimals allowed)"}
+            (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Final in-game quantity in integer digits, including any sale and webshop extra."}
           ];
           optional uint32 bonus_quantity = 7 [
             (validate.rules).uint32 = {
@@ -1231,6 +1247,14 @@ message GetCatalogResponse {
             },
             (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Optional rarity of this reward as a level from 1, the lowest, to 10, for a shop to show with the reward, for example as that many stars or crowns. A shop shows it in the bubble of this reward's own info button whose information_type is INFORMATION_TYPE_RARITY, so send it together with that info button; without one it is not shown. Send a whole number from 1 to 10; any other value is ignored. Display only: it never changes what is granted or charged. Optional, so omitting it leaves an existing response valid."}
           ];
+          optional string base_quantity = 21 [
+            (validate.rules).string = {
+              min_len: 1
+              pattern: "^[0-9]+$"
+            },
+            (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "The quantity after any sale and before the webshop extra, in integer digits, never negative. It cannot exceed quantity. Send it on every paid coin reward that includes a webshop extra. The shop shows quantity, with the extra as a ribbon from webshop_extra_percent, not this value. Stash checks it against quantity and may later use it to check the extra or show it as a separate checkout line. Display only. Never grant it separately."}
+          ];
+          optional uint32 webshop_extra_percent = 22 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Whole percentage of webshop extra already included in quantity. For example, send 10 for +10%. Omit or send 0 for no ribbon. Display only. Never apply it again."}];
         }
         repeated PurchasePackContentItem contents = 10 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "In-game items this item grants. On the item that buys the whole offer, the combined rewards of every price point. Optional on every type, as on a standalone item: an item with no contents is described by its name and image alone"}];
 
@@ -1258,14 +1282,14 @@ message GetCatalogResponse {
               min_len: 1
               pattern: "^[0-9]+$"
             },
-            (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Amount to grant as string for big integer support (no decimals allowed). An amount that exceeds the width of the ConfirmPayment request's bonus-item quantity cannot be carried on the grant, so keep it within that bound."}
+            (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Final amount to grant in integer digits, including any sale and webshop extra. An amount that exceeds the width of the ConfirmPayment request's bonus-item quantity cannot be carried on the grant, so keep it within that bound."}
           ];
           optional string original_amount = 4 [
             (validate.rules).string = {
               min_len: 1
               pattern: "^[0-9]+$"
             },
-            (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Optional amount shown struck through next to this bonus's amount, as the amount before the offer's bonus, as string for big integer support (no decimals allowed). Display only: it is never granted and never changes what is granted. Leave it unset for no strikethrough."}
+            (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Optional comparison amount in integer digits, shown struck through for display only. For webshop coin offers, set it only during a sale to the pre-sale amount including any webshop extra. A webshop extra alone never sets it."}
           ];
           optional string layout_key = 5 [
             (validate.rules).string = {
@@ -1275,6 +1299,14 @@ message GetCatalogResponse {
             },
             (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Optional key naming the reward slot of the offer's template that this bonus fills, compared exactly and case-sensitively against the slot keys agreed for your shop's offer templates. At most 128 characters; an empty or longer key is treated as absent. Display only: it never changes what is granted or the amount sent on the ConfirmPayment request. Optional, and ignored when absent or when the template names no reward slots, so omitting it leaves an existing response valid"}
           ];
+          optional string base_amount = 6 [
+            (validate.rules).string = {
+              min_len: 1
+              pattern: "^[0-9]+$"
+            },
+            (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "The amount after any sale and before the webshop extra, in integer digits, never negative. It cannot exceed amount. Send it on every paid coin reward that includes a webshop extra. The shop shows amount, with the extra as a ribbon from webshop_extra_percent, not this value. Stash checks it against amount and may later use it to check the extra or show it as a separate checkout line. Display only. Never grant it separately."}
+          ];
+          optional uint32 webshop_extra_percent = 7 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Whole percentage of webshop extra already included in amount. For example, send 10 for +10%. Omit or send 0 for no ribbon. When entries combine into one row, the row has a ribbon only if every combined entry sends the same percentage. Display only. Never apply it again."}];
         }
         repeated PurchasePackBonusItem bonus_items = 11 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Optional bonuses granted in addition to this item's contents when it is purchased, each an explicit type, id and amount. This is the typed, first-class representation of the item's bonus and takes precedence over contents[].bonus_quantity, which is an anonymous display projection carrying neither an id nor a type: when both are present, bonus_items decides what is granted and bonus_quantity is display only. On purchase, the amounts sent on the ConfirmPayment request's bonus_items are authoritative for the bonus ids they name and are the amounts to grant, so do not also grant the item's own bonus for an id already listed there or the player is credited twice. A value code adds to them: grant the rewards in the request's value_code block on top."}];
         map<string, LocalizableText> text_slots = 12 [
