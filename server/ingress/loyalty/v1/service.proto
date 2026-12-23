@@ -825,7 +825,7 @@ message MilestoneConfig {
   uint32 points_needed = 4 [
     (google.api.field_behavior) = REQUIRED,
     (validate.rules).uint32 = {gte: 1},
-    (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Points balance at which the milestone is reached, at least 1. Unique within the season. Locked once the season is active."}
+    (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Points balance at which the milestone is reached, at least 1. Milestones may share a value: they are reached together and each is claimed separately. Locked once the season is active."}
   ];
   optional string reward_name = 5 [
     (validate.rules).string = {max_len: 1024},
