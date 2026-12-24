@@ -15,8 +15,9 @@ enum LoyaltyRewardType {
   LOYALTY_REWARD_TYPE_SKU_ITEM = 4;
 }
 
-// The kind of value a shop bonus represents. A shop holds at most one bonus of
-// each kind.
+// The kind of value a shop bonus represents. A shop holds at most one loyalty
+// points bonus and at most one loyalty currency bonus, and may hold several
+// in-game currency bonuses.
 enum BonusType {
   BONUS_TYPE_UNSPECIFIED = 0;
   // Loyalty points (XP): the balance that drives tier progression and milestones. Held by Stash.

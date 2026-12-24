@@ -121,7 +121,7 @@ The Loyalty Config API lets a partner backend configure a shop's loyalty program
 
 - **Signing:** both the `GET` and the `PUT` accept only the versioned `x-stash-hmac-signature` header, signed over the request body exactly as sent (empty for the `GET`); the legacy `stash-hmac-signature` header is rejected with `401` (`UNAUTHENTICATED`). The signing steps are in the ingress description in `docs/config/swagger-merger-ingress-config.json`.
 - **Body size:** Stash verifies a signature against the exact bytes for bodies up to 18 KiB (18,432 bytes); a larger body may be refused with `401` (`UNAUTHENTICATED`) even when it is correctly signed.
-- **Bonuses:** a shop holds at most one bonus of each kind, so a configuration that would create a second bonus of the same kind is refused with `400` (`INVALID_ARGUMENT`).
+- **Bonuses:** a shop holds at most one loyalty points bonus and at most one loyalty currency bonus, and may hold several in-game currency bonuses. A configuration that would create a second loyalty points or loyalty currency bonus is refused with `400` (`INVALID_ARGUMENT`).
 
 ### About Swagger Files
 
